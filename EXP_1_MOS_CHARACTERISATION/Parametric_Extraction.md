@@ -1,385 +1,410 @@
-# Parameter Extraction – MOSFET Characterization
+# MOSFET Parameter Extraction
 
-## 1. Introduction
+## 1. Overview
 
-This document presents the extraction of important NMOS and PMOS device parameters using DC simulations in Cadence Virtuoso.
+This document records the parameter calculations for the NMOS and PMOS devices characterized in **Experiment 01: MOSFET Characterization** using Cadence Virtuoso and Spectre.
 
-The experiment investigates MOSFET current-voltage characteristics and extracts the following parameters:
+The extraction procedure follows the laboratory handout:
 
-- Threshold voltage (\(V_{TH}\))
-- Body-effect coefficient (\(\gamma\))
-- Channel-length modulation factor (\(\lambda\))
-- Transconductance parameter (\(\beta\))
-- Mobility-capacitance product (\(\mu C_{ox}\))
+- Threshold voltage, \(V_{TH}\), from the transfer characteristic.
+- Body-effect coefficient, \(\gamma\), from transfer curves at two body-bias conditions.
+- Channel-length modulation factor, \(\lambda\), from the output characteristic.
+- Transconductance parameter, \(\beta=\mu C_{ox}(W/L)\), using the square-law model and DC operating-point current.
 
-## 2. Device Configuration
+> **Reporting convention:** The NMOS/PMOS values in the summary table are transcribed from the experimenter's handwritten calculation notes. Where actual marker readings are available in this document, the calculation is shown separately. The two are not silently substituted for one another.
+
+## 2. Device dimensions and process parameters
 
 | Parameter | NMOS | PMOS |
 |---|---:|---:|
-| Channel Width (W) | 10 µm | 10 µm |
-| Channel Length (L) | 4 µm | 4 µm |
-| Oxide Thickness (\(T_{ox}\)) | 4 nm | 4 nm |
-| Oxide Capacitance (\(C_{ox}\)) | 8.63265 fF/µm² | 8.63265 fF/µm² |
-| Carrier Mobility (\(\mu\)) | 0.0386 m²/V·s | 0.0075 m²/V·s |
+| Channel width, \(W\) | \(10~\mu\text{m}\) | \(10~\mu\text{m}\) |
+| Channel length, \(L\) | \(4~\mu\text{m}\) | \(4~\mu\text{m}\) |
+| Oxide thickness, \(T_{ox}\) | \(4~\text{nm}\) | \(4~\text{nm}\) |
+| Oxide capacitance, \(C_{ox}\) | \(8.63265~\text{fF}/\mu\text{m}^2\) | \(8.63265~\text{fF}/\mu\text{m}^2\) |
+| Carrier mobility, \(\mu\) | \(0.0386~\text{m}^2/(\text{V}\cdot\text{s})\) | \(0.0075~\text{m}^2/(\text{V}\cdot\text{s})\) |
+| Nominal zero-body-bias threshold magnitude | \(0.450~\text{V}\) | \(0.430~\text{V}\) |
 
-## 3. Summary of Extracted Parameters
+The aspect ratio used for both devices is
 
-The following values are transcribed from the experimental calculation notes.
+\[
+\frac{W}{L}=\frac{10}{4}=2.5.
+\]
 
-| Extracted Parameter | NMOS | PMOS |
+## 3. Summary of recorded results
+
+The following values are the experimenter's recorded results from the handwritten calculation notes.
+
+| Parameter | NMOS | PMOS |
 |---|---:|---:|
-| Threshold Voltage (\(V_{TH}\)) | 0.450 V | 0.430 V |
-| Body-Effect Coefficient (\(\gamma\)) | 0.486 | 0.561 |
-| Channel-Length Modulation (\(\lambda\)) | 0.0131 V⁻¹ | 0.0132 V⁻¹ |
-| Process Fitting Parameter (\(K_{fit}\)) | 1.2 | 1.2 |
-| Mobility-Capacitance Product (\(\mu C_{ox}\)) | 333.2 µA/V² | 64.75 µA/V² |
+| Threshold voltage magnitude, \(|V_{TH}|\) | \(0.450~\text{V}\) | \(0.430~\text{V}\) |
+| Body-effect coefficient, \(\gamma\) | \(0.486\) | \(0.561\) |
+| Channel-length modulation factor, \(\lambda\) | \(0.0131~\text{V}^{-1}\) | \(0.0132~\text{V}^{-1}\) |
+| Process fitting factor, \(K_{fit}\) | \(1.2\) | \(1.2\) |
+| Mobility-capacitance product, \(\mu C_{ox}\) | \(333.2~\mu\text{A}/\text{V}^2\) | \(64.75~\mu\text{A}/\text{V}^2\) |
+
+The PMOS threshold voltage is reported here as a **magnitude**. In a signed voltage convention, the PMOS threshold voltage is negative.
 
 ---
 
-## 4. Threshold Voltage Extraction (\(V_{TH}\))
+## 4. Threshold-voltage extraction, \(V_{TH}\)
 
-### 4.1 Theory
+### 4.1 Simulation conditions
 
-The saturation-region MOSFET square-law equation is:
+For the NMOS transfer characteristic, the handout specifies:
+
+| Bias or sweep setting | Value |
+|---|---:|
+| \(V_{DS}\) | \(0.8~\text{V}\) |
+| \(V_{BS}\) | \(0~\text{V}\) |
+| \(V_{GS}\) sweep | \(0\) to \(1.8~\text{V}\) |
+| Sweep increment | \(10~\text{mV}\) |
+| Current samples for extraction | \(V_{GS}=0.69~\text{V}\) and \(0.70~\text{V}\) |
+
+### 4.2 Two-point square-law method
+
+The saturation-region equation used in the handout is
 
 \[
-I_D=\frac{K_{fit}\beta}{2}(V_{GS}-V_{TH})^2(1+\lambda V_{DS})
+I_D=\frac{K_{fit}\beta}{2}
+(V_{GS}-V_{TH})^2(1+\lambda V_{DS}),
 \]
 
-where:
+where
 
 \[
-\beta=\mu C_{ox}\frac{W}{L}
+\beta=\mu C_{ox}\frac{W}{L}.
 \]
 
-For two measurements taken at different gate voltages while keeping the other bias conditions constant:
+For two measurements taken at the same \(V_{DS}\), with the same device and body bias, the constant factors cancel:
 
 \[
 \frac{I_{D1}}{I_{D2}}=
 \frac{(V_{GS1}-V_{TH})^2}
-{(V_{GS2}-V_{TH})^2}
+{(V_{GS2}-V_{TH})^2}.
 \]
 
-Taking the square root:
+Define
 
 \[
-r=\sqrt{\frac{I_{D1}}{I_{D2}}}
+r=\sqrt{\frac{I_{D1}}{I_{D2}}}.
 \]
 
-Rearranging:
+Then
+
+\[
+r=\frac{V_{GS1}-V_{TH}}{V_{GS2}-V_{TH}},
+\]
+
+and solving for threshold voltage gives
 
 \[
 \boxed{
 V_{TH}=\frac{V_{GS1}-rV_{GS2}}{1-r}
-}
+}.
 \]
 
-### 4.2 NMOS numerical calculation
+### 4.3 NMOS numerical example using the recorded waveform markers
 
-Simulation conditions:
+The two marker readings previously recorded from the NMOS transfer curve are:
 
-- \(V_{DS}=0.8V\)
-- \(V_{BS}=0V\)
-- \(V_{GS}\) sweep: 0–1.8 V
-- Sweep step: 10 mV
-
-Measured values:
-
-| Parameter | Measurement 1 | Measurement 2 |
+| Quantity | Point 1 | Point 2 |
 |---|---:|---:|
-| \(V_{GS}\) | 0.69 V | 0.70 V |
-| \(I_D\) | 28.36684 µA | 30.64830 µA |
+| \(V_{GS}\) | \(0.6901538~\text{V}\) | \(0.7011765~\text{V}\) |
+| \(I_D\) | \(28.36684~\mu\text{A}\) | \(30.64830~\mu\text{A}\) |
 
-Current ratio:
+First calculate the ratio:
 
 \[
 r=\sqrt{\frac{28.36684}{30.64830}}
+\approx 0.96206.
 \]
 
-\[
-r\approx0.96206
-\]
-
-Substituting:
+Substitute the two gate voltages:
 
 \[
 V_{TH}=
-\frac{0.69-(0.96206)(0.70)}
-{1-0.96206}
+\frac{0.6901538-(0.96206)(0.7011765)}
+{1-0.96206}.
 \]
 
+This gives an approximate two-point result of
+
 \[
-\boxed{V_{TH}\approx0.4363V}
+\boxed{V_{TH,\text{2-point}}\approx 0.411~\text{V}}.
 \]
 
-This is the preliminary two-point result from the recorded waveform markers.
+**Important:** The marker positions were not exactly \(0.690~\text{V}\) and \(0.700~\text{V}\). Therefore, this calculation uses the actual marker coordinates recalled from the plotted waveform and is not the same as a calculation using exact sweep samples.
 
-The handwritten experimental summary records \(V_{TH}=0.450V\). Both values are retained for comparison.
+A separate calculation using the rounded values \(0.690~\text{V}\), \(0.700~\text{V}\), \(28.36684~\mu\text{A}\), and \(30.64830~\mu\text{A}\) gives approximately \(0.436~\text{V}\). Use exact sweep-point samples for the final reported extraction.
 
-### 4.3 PMOS threshold voltage
+The handwritten summary records \(0.450~\text{V}\) for NMOS. That recorded result is retained in Section 3; it should not be described as numerically identical to either preliminary two-point calculation.
 
-The PMOS threshold voltage is extracted using the corresponding PMOS transfer characteristic and the magnitude of its drain current.
+### 4.4 PMOS threshold voltage
 
-The recorded experimental value is:
+For PMOS, use the magnitude of the drain current and the source-referenced gate voltage magnitude when applying the analogous two-point method. The recorded threshold-voltage magnitude is
 
 \[
-\boxed{|V_{TH,p}|=0.430V}
+\boxed{|V_{TH,p}|=0.430~\text{V}}.
 \]
 
 ---
 
-## 5. Body-Effect Coefficient (\(\gamma\))
+## 5. Body-effect coefficient, \(\gamma\)
 
 ### 5.1 Theory
 
-The threshold voltage changes with source-to-body voltage due to the body effect.
-
-The threshold-voltage equation is:
+The threshold voltage depends on source-to-body voltage. For the NMOS convention used here,
 
 \[
 V_{TH}=V_{TH0}+
-\gamma\left(
-\sqrt{|2\phi_F|+V_{SB}}-
-\sqrt{|2\phi_F|}
-\right)
+\gamma\left[
+\sqrt{|2\phi_F|+V_{SB}}-\sqrt{|2\phi_F|}
+\right].
 \]
 
-Rearranging:
+Rearranging,
 
 \[
 \boxed{
 \gamma=
 \frac{V_{TH}-V_{TH0}}
 {\sqrt{|2\phi_F|+V_{SB}}-\sqrt{|2\phi_F|}}
-}
+}.
 \]
 
-where:
-
-- \(V_{TH0}\) is the zero-body-bias threshold voltage.
-- \(V_{SB}\) is the source-to-body voltage.
-- \(|2\phi_F|=0.7V\), as specified in the laboratory manual.
-
-### 5.2 NMOS result
-
-For the body-biased simulation:
+The handout specifies
 
 \[
-V_{BS}=-0.1V
+|2\phi_F|=0.7~\text{V}.
 \]
 
-Therefore:
+### 5.2 NMOS body-bias condition
+
+The handout sets \(V_{BS}=-0.1~\text{V}\). Since
 
 \[
-V_{SB}=+0.1V
+V_{SB}=V_S-V_B=-V_{BS},
 \]
 
-Recorded result:
+the corresponding source-to-body voltage is
 
 \[
-\boxed{\gamma_n=0.486}
+V_{SB}=+0.1~\text{V}.
 \]
+
+Thus the NMOS calculation uses
+
+\[
+\gamma_n=
+\frac{V_{TH}(V_{SB}=0.1)-V_{TH0}}
+{\sqrt{0.7+0.1}-\sqrt{0.7}}.
+\]
+
+The handwritten result is
+
+\[
+\boxed{\gamma_n=0.486}.
+\]
+
+For a complete numerical audit, retain the two body-biased NMOS current samples at \(V_{GS}=0.69~\text{V}\) and \(0.70~\text{V}\), calculate \(V_{TH}(V_{SB}=0.1)\) using Section 4.2, and substitute that threshold into the equation above.
 
 ### 5.3 PMOS result
 
-Recorded result:
+The handwritten calculation notes record
 
 \[
-\boxed{\gamma_p=0.561}
+\boxed{\gamma_p=0.561}.
 \]
+
+The PMOS body-effect equation must use a consistent PMOS source/body voltage and threshold-voltage sign convention. The magnitude-only NMOS expression above should not be copied into a signed PMOS calculation without adapting the voltage definitions.
 
 ---
 
-## 6. Channel-Length Modulation Factor (\(\lambda\))
+## 6. Channel-length modulation factor, \(\lambda\)
 
 ### 6.1 Theory
 
-In the saturation region, channel-length modulation causes drain current to increase slightly with drain-to-source voltage.
-
-The equation is:
+In the saturation region, the handout models drain current as
 
 \[
-I_D=\frac{K_{fit}\beta}{2}
-(V_{GS}-V_{TH})^2(1+\lambda V_{DS})
+I_D=I_0(1+\lambda V_{DS}),
 \]
 
-Using two operating points:
+where \(I_0\) contains the terms independent of \(V_{DS}\).
+
+For two output-characteristic samples,
 
 \[
-I_{D1}=I_0(1+\lambda V_{DS1})
+I_{D1}=I_0(1+\lambda V_{DS1}),
 \]
 
 \[
-I_{D2}=I_0(1+\lambda V_{DS2})
+I_{D2}=I_0(1+\lambda V_{DS2}).
 \]
 
-Eliminating \(I_0\):
+Eliminating \(I_0\) gives
 
 \[
 \boxed{
 \lambda=
 \frac{I_{D2}-I_{D1}}
 {I_{D1}V_{DS2}-I_{D2}V_{DS1}}
-}
+}.
 \]
 
 ### 6.2 NMOS numerical calculation
 
-Simulation conditions:
+Simulation conditions from the handout:
 
-- \(V_{GS}=0.65V\)
-- \(V_{BS}=0V\)
-- \(V_{DS}\) sweep: 0–1.8 V
-- Sweep step: 10 mV
+- \(V_{GS}=0.65~\text{V}\)
+- \(V_{BS}=0~\text{V}\)
+- \(V_{DS}\) swept from \(0\) to \(1.8~\text{V}\)
+- Sweep increment: \(10~\text{mV}\)
 
-Measured values:
+Recorded marker readings:
 
-| Parameter | Measurement 1 | Measurement 2 |
+| Quantity | Point 1 | Point 2 |
 |---|---:|---:|
-| \(V_{DS}\) | 0.79 V | 0.80 V |
-| \(I_D\) | 20.81417 µA | 20.81687 µA |
+| \(V_{DS}\) | \(0.79~\text{V}\) | \(0.80~\text{V}\) |
+| \(I_D\) | \(20.81417~\mu\text{A}\) | \(20.81687~\mu\text{A}\) |
 
-Substituting:
+Substitution:
 
 \[
 \lambda=
 \frac{20.81687-20.81417}
-{(20.81417)(0.80)-(20.81687)(0.79)}
+{(20.81417)(0.80)-(20.81687)(0.79)}.
 \]
 
+Because both currents are expressed in \(\mu\text{A}\), the current unit cancels in the ratio. The result is
+
 \[
-\boxed{\lambda_n\approx0.0131V^{-1}}
+\boxed{\lambda_n\approx 0.0131~\text{V}^{-1}}.
 \]
 
 ### 6.3 PMOS result
 
-The recorded PMOS channel-length modulation factor is:
+Using the magnitude of PMOS drain current consistently, the handwritten notes record
 
 \[
-\boxed{\lambda_p=0.0132V^{-1}}
+\boxed{\lambda_p=0.0132~\text{V}^{-1}}.
 \]
-
-The magnitude of PMOS drain current is used in the calculation.
 
 ---
 
-## 7. Transconductance Parameter (\(\beta\))
+## 7. Transconductance parameter, \(\beta\)
 
-### 7.1 Theory
+### 7.1 Definition
 
-The transconductance parameter is defined as:
+The device transconductance parameter is
 
 \[
 \boxed{
 \beta=\mu C_{ox}\frac{W}{L}
-}
+}.
 \]
 
-The saturation-region current equation is:
+The process-adjusted saturation-current equation in the handout is
 
 \[
 I_D=\frac{K_{fit}\beta}{2}
-(V_{GS}-V_{TH})^2(1+\lambda V_{DS})
+(V_{GS}-V_{TH})^2(1+\lambda V_{DS}).
 \]
 
-Rearranging:
+Therefore, extracting \(\beta\) from the simulated drain current gives
 
 \[
 \boxed{
 \beta=
 \frac{2I_D}
 {K_{fit}(V_{GS}-V_{TH})^2(1+\lambda V_{DS})}
-}
+}.
 \]
 
-The experiment uses DC operating-point analysis at:
+The handout specifies the DC operating-point bias conditions:
 
-- \(V_{GS}=0.7V\)
-- \(V_{DS}=0.8V\)
-- \(V_{BS}=0V\)
+- \(V_{GS}=0.70~\text{V}\)
+- \(V_{DS}=0.80~\text{V}\)
+- \(V_{BS}=0~\text{V}\)
 
-The process fitting factor is:
+It also gives \(K_{fit}\approx1.2\) for the stated 180-nm process and channel-length condition.
 
-\[
-K_{fit}=1.2
-\]
+**To complete a numerical operating-point extraction**, insert the drain current reported by the Cadence DC operating-point analysis into the boxed equation. Do not infer that current from a different bias point.
 
-The numerical extraction should use the simulated operating-point drain current.
+### 7.2 Mobility-capacitance product
 
-### 7.2 Mobility-Capacitance Product
+Using the process values in the handout:
 
-Using the given mobility and oxide capacitance:
+For NMOS,
 
 \[
 \mu_n C_{ox}
-=0.0386\times8.63265
+=0.0386\times 8.63265
+\approx 0.3332~\text{mA}/\text{V}^2.
 \]
+
+Therefore,
 
 \[
-\boxed{\mu_n C_{ox}\approx333.2\ \mu A/V^2}
+\boxed{\mu_n C_{ox}\approx333.2~\mu\text{A}/\text{V}^2}.
 \]
 
-For PMOS:
+For PMOS,
 
 \[
 \mu_p C_{ox}
-=0.0075\times8.63265
+=0.0075\times 8.63265
+\approx 0.06475~\text{mA}/\text{V}^2,
+\]
+
+so
+
+\[
+\boxed{\mu_p C_{ox}\approx64.75~\mu\text{A}/\text{V}^2}.
+\]
+
+These are mobility-capacitance products. They are not yet the full \(\beta\), because the aspect ratio \(W/L\) must also be included.
+
+### 7.3 Nominal \(\beta\) from process parameters
+
+With
+
+\[
+\frac{W}{L}=2.5,
+\]
+
+the nominal parameter values calculated from \(\mu C_{ox}(W/L)\) are:
+
+\[
+\beta_n=333.2\times 2.5
+\approx833.0~\mu\text{A}/\text{V}^2,
 \]
 
 \[
-\boxed{\mu_p C_{ox}\approx64.75\ \mu A/V^2}
+\beta_p=64.75\times 2.5
+\approx161.9~\mu\text{A}/\text{V}^2.
 \]
 
-These values are the mobility-capacitance products, before multiplication by the transistor aspect ratio.
-
-### 7.3 Aspect-ratio calculation
-
-\[
-\frac{W}{L}=\frac{10}{4}=2.5
-\]
-
-Therefore, the nominal transconductance parameters calculated from the given mobility and oxide capacitance are:
-
-\[
-\beta_n=333.2\times2.5
-\]
-
-\[
-\boxed{\beta_n\approx833.0\ \mu A/V^2}
-\]
-
-\[
-\beta_p=64.75\times2.5
-\]
-
-\[
-\boxed{\beta_p\approx161.9\ \mu A/V^2}
-\]
-
-These are nominal values from the supplied device parameters. They are distinct from values extracted by rearranging the square-law equation with \(K_{fit}\).
+These are nominal values calculated from the tabulated process mobility and oxide capacitance. They are distinct from a value extracted using the process-adjusted square-law equation and a simulated operating-point current.
 
 ---
 
-## 8. Final Parameter Table
+## 8. Final recorded parameter table
 
 | Parameter | NMOS | PMOS |
 |---|---:|---:|
-| \(T_{ox}\) | 4 nm | 4 nm |
-| \(C_{ox}\) | 8.63265 fF/µm² | 8.63265 fF/µm² |
-| \(\mu\) | 0.0386 m²/V·s | 0.0075 m²/V·s |
-| \(V_{TH}\) | 0.450 V | 0.430 V |
-| \(\gamma\) | 0.486 | 0.561 |
-| \(\lambda\) | 0.0131 V⁻¹ | 0.0132 V⁻¹ |
-| \(K_{fit}\) | 1.2 | 1.2 |
-| \(\mu C_{ox}\) | 333.2 µA/V² | 64.75 µA/V² |
-| \(\beta=\mu C_{ox}(W/L)\) | 833.0 µA/V² | 161.9 µA/V² |
-
----
+| Oxide thickness, \(T_{ox}\) | \(4~\text{nm}\) | \(4~\text{nm}\) |
+| Oxide capacitance, \(C_{ox}\) | \(8.63265~\text{fF}/\mu\text{m}^2\) | \(8.63265~\text{fF}/\mu\text{m}^2\) |
+| Mobility, \(\mu\) | \(0.0386~\text{m}^2/(\text{V}\cdot\text{s})\) | \(0.0075~\text{m}^2/(\text{V}\cdot\text{s})\) |
+| Threshold voltage magnitude, \(|V_{TH}|\) | \(0.450~\text{V}\) | \(0.430~\text{V}\) |
+| Body-effect coefficient, \(\gamma\) | \(0.486\) | \(0.561\) |
+| Channel-length modulation, \(\lambda\) | \(0.0131~\text{V}^{-1}\) | \(0.0132~\text{V}^{-1}\) |
+| Process fitting factor, \(K_{fit}\) | \(1.2\) | \(1.2\) |
+| Mobility-capacitance product, \(\mu C_{ox}\) | \(333.2~\mu\text{A}/\text{V}^2\) | \(64.75~\mu\text{A}/\text{V}^2\) |
+| Nominal \(\beta=\mu C_{ox}(W/L)\) | \(833.0~\mu\text{A}/\text{V}^2\) | \(161.9~\mu\text{A}/\text{V}^2\) |
 
 ## 9. Conclusion
 
-The DC characterization of NMOS and PMOS transistors was performed using Cadence Virtuoso.
+The NMOS and PMOS DC characteristics were simulated in Cadence Virtuoso. The transfer characteristics were used for threshold-voltage and body-effect analysis, while the output characteristics were used to estimate channel-length modulation. The process mobility and oxide-capacitance values were used to calculate nominal transconductance parameters.
 
-Transfer and output characteristics were obtained, and the experimental calculations were used to study threshold voltage, body effect, channel-length modulation and transconductance parameters.
-
-The extracted device parameters provide a foundation for subsequent analog IC design experiments, including common-source amplifiers, current mirrors, differential amplifiers and operational amplifiers.
+The equations and numerical examples in this document show the calculation procedure. Values from the handwritten summary are identified separately from calculations based on the waveform markers so that the results remain traceable and reproducible.
